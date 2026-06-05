@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>VideojuegosApp | Control de Inventario</title>
+    
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #fafafa;
+            color: #111418;
+            padding-top: 5.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Títulos Estilo Editorial Gamma */
+        .editorial-title-section {
+            padding: 2.5rem 0 1rem 0;
+        }
+        .inventory-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #111418;
+            letter-spacing: -0.04em;
+        }
+        
+        /* Contenedor Minimalista Tipo Tarjeta Gamma */
+        .gamma-card-table {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.01), 0 12px 40px rgba(0,0,0,0.02);
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        /* Estilización de la Tabla Sin Bordes Pesados */
+        .table {
+            margin-bottom: 0;
+        }
+        .table thead th {
+            background-color: #ffffff;
+            color: #8a92a6;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        .table tbody tr:hover {
+            background-color: rgba(241, 243, 245, 0.3) !important;
+        }
+        .table tbody td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #f1f3f5;
+            color: #111418;
+            font-size: 0.9rem;
+        }
+
+        /* Proporciones de Portadas */
+        .videojuego-img {
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+        .table tbody tr:hover .videojuego-img {
+            transform: scale(1.05);
+        }
+
+        /* Texto de Identidad */
+        .item-row-title {
+            font-weight: 600;
+            color: #111418;
+            letter-spacing: -0.02em;
+        }
+        .price-text {
+            font-weight: 600;
+            color: #111418;
+        }
+
+        /* Badges Minimalistas Planos Gamma */
+        .badge-gamma {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.5em 0.9em;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .badge-yes {
+            background-color: #e6f4ea;
+            color: #137333;
+        }
+        .badge-no {
+            background-color: #fce8e6;
+            color: #c5221f;
+        }
+        .badge-pending {
+            background-color: #f1f3f5;
+            color: #5f6368;
+        }
+
+        /* Botones Planos Modernos */
+        .btn-gamma-action {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+        }
+        .btn-detail {
+            background-color: rgba(0, 82, 204, 0.05);
+            color: #0052cc;
+            margin-right: 8px;
+        }
+        .btn-detail:hover {
+            background-color: #0052cc;
+            color: #ffffff;
+        }
+        .btn-delete {
+            background-color: rgba(197, 34, 31, 0.05);
+            color: #c5221f;
+        }
+        .btn-delete:hover {
+            background-color: #c5221f;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(197, 34, 31, 0.15);
+        }
+        .btn-gamma-create {
+            background-color: #111418;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.55rem 1.25rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn-gamma-create:hover {
+            background-color: #27272a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div th:insert="~{menu :: menu-principal}"></div>
+
+    <div class="container-fluid mt-3" style="padding-left: 5%; padding-right: 5%;">
+        
+        <div class="editorial-title-section d-flex justify-content-between align-items-center mb-3">
+            <h1 class="inventory-title mb-0">Inventario de Videojuegos</h1>
+            <a th:href="@{/videojuegos/create}" class="btn-gamma-create">Nuevo Videojuego</a>
+        </div>
+
+        <div th:if="${msg != null}" class="alert alert-success border-0 shadow-sm rounded-8 p-3 mb-4 d-flex justify-content-between align-items-center" role="alert" style="background-color: #e6f4ea; color: #137333;">
+            <span class="small font-weight-bold" th:text="${msg}">¡Operación realizada con éxito!</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="background: none; border: none; color: #137333; font-weight: bold; cursor: pointer;">&times;</button>
+        </div>
+
+        <div class="gamma-card-table">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="ps-4" style="width: 8%;">ID</th>
+                            <th style="width: 10%;">Portada</th>
+                            <th style="width: 26%;">Título del Videojuego</th>
+                            <th style="width: 14%;">Lanzamiento</th>
+                            <th style="width: 12%;">Precio</th>
+                            <th class="text-center" style="width: 10%;">Destacado</th>
+                            <th class="text-center" style="width: 10%;">Disponible</th>
+                            <th class="text-center pe-4" style="width: 10%;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="tempVideojuego : ${videojuegos ?: listadoVideojuegos}">
+                            <td class="ps-4 text-muted small" th:text="${tempVideojuego?.id}"></td>
+                            
+                            <td>
+                                <img th:src="@{/images/{img} (img=${tempVideojuego?.imagen != null && tempVideojuego?.imagen != '' ? tempVideojuego.imagen : 'no-image.png'})}" 
+                                     class="videojuego-img" 
+                                     width="45" height="60" 
+                                     alt="Portada">
+                            </td>
+                            
+                            <td class="item-row-title" th:text="${tempVideojuego?.nomVideojuegos}"></td>
+                            
+                            <td class="text-muted" th:text="${tempVideojuego?.fecha != null ? #dates.format(tempVideojuego.fecha, 'dd-MM-yyyy') : '---'}"></td>
+                            
+                            <td>
+                                <span class="price-text" th:text="|$$${tempVideojuego?.costo != null ? tempVideojuego.costo : '0.00'}|">$0.00</span>
+                            </td>
+                            
+                            <td class="text-center">
+                                <span th:if="${tempVideojuego?.destacado == 1}" class="badge-gamma badge-yes">SÍ</span>
+                                <span th:unless="${tempVideojuego?.destacado == 1}" class="badge-gamma badge-no">NO</span>
+                            </td>
+                            
+                            <td class="text-center">
+                                <span th:if="${tempVideojuego?.activo}" class="badge-gamma badge-yes">SÍ</span>
+                                <span th:unless="${tempVideojuego?.activo}" class="badge-gamma badge-pending">AGOTADO</span>
+                            </td>
+                            
+                            <td class="text-center pe-4">
+                                <div class="d-flex justify-content-center">
+                                    <a th:href="@{/videojuegos/view/{id} (id=${tempVideojuego?.id})}" class="btn-gamma-action btn-detail">Detalle</a>
+                                    <a th:href="@{/videojuegos/delete (id=${tempVideojuego?.id})}" class="btn-gamma-action btn-delete">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer th:insert="~{footer :: pie-pagina}"></footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+</body>
+</html>

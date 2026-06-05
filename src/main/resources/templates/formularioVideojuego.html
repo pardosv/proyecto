@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>NexusHub | Inyectar Registro</title>
+    
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background-color: #0b0e14;
+            background-image: radial-gradient(circle at 80% 20%, #1a233a 0%, #0b0e14 60%);
+            color: #f1f5f9;
+            padding-top: 6.5rem; 
+            letter-spacing: -0.01em;
+            min-height: 100vh;
+        }
+        .editorial-title-section {
+            padding: 2rem 0 1rem 0;
+        }
+        .form-main-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+        }
+        .form-subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+        .premium-card-form {
+            background: rgba(20, 26, 38, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            margin-bottom: 5rem;
+        }
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #38bdf8; 
+            margin-bottom: 0.6rem;
+        }
+        .form-control, .custom-select {
+            background-color: rgba(11, 14, 20, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 10px !important;
+            height: 46px;
+            font-size: 0.95rem;
+            color: #ffffff !important;
+            padding-left: 1.1rem;
+            transition: all 0.25s ease;
+        }
+        .form-control:focus, .custom-select:focus {
+            border-color: #38bdf8 !important;
+            background-color: rgba(11, 14, 20, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+        }
+        .form-control::placeholder {
+            color: #4b5563;
+        }
+        textarea.form-control {
+            height: auto !important;
+            padding-top: 0.8rem;
+        }
+        .radio-gamma-group {
+            padding-top: 0.4rem;
+        }
+        .form-check-inline label {
+            font-size: 0.95rem !important;
+            color: #e2e8f0 !important;
+            cursor: pointer;
+        }
+        .btn-premium-submit {
+            background-color: #38bdf8;
+            color: #0b0e14;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.8rem 2.2rem;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-premium-submit:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+        }
+        .preview-frame {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        .divider-premium {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin: 2.5rem 0;
+        }
+        .ui-datepicker { background: #141a26; border: 1px solid rgba(255,255,255,0.1); color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div th:insert="~{menu :: menu-principal}"></div>
+
+    <div class="container">
+        
+        <div class="editorial-title-section mb-4">
+            <h1 class="form-main-title">Añadir Nuevo Título</h1>
+            <p class="form-subtitle">Registra una nueva pieza multimedia dentro del nodo centralizado de NexusHub.</p>
+        </div>
+
+        <div class="premium-card-form">
+            <form th:action="@{/videojuegos/save}" th:object="${videojuegos}" method="post">
+                
+                <div class="row mb-4">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="nomVideojuegos">Título del Videojuego</label> 
+                            <input type="text" class="form-control" th:field="*{nomVideojuegos}" id="nomVideojuegos"
+                                   placeholder="Ej. The Legend of Zelda, Elden Ring" required="required">
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <label for="descripcion">Descripción Breve</label> 
+                            <input type="text" class="form-control" th:field="*{descripcion}" id="descripcion"
+                                   placeholder="Resumen del sistema o sinopsis operativa comercial" required="required">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="categoriaVideojuegos">Clasificación / Género</label> 
+                            <select class="form-control custom-select" th:field="*{idCategoria}" id="categoriaVideojuegos">
+                                <option th:value="1">Acción / Aventura</option>
+                                <option th:value="2">Survival Horror</option>
+                                <option th:value="3">RPG / Estrategia</option>
+                                <option th:value="4">Lucha / Peleas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="activo">Disponibilidad en Red</label> 
+                            <select class="form-control custom-select" name="activo" id="activo">
+                                <option value="true">En Stock (Activo)</option>
+                                <option value="false">Agotado (Inactivo)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="fecha">Fecha de Lanzamiento</label> 
+                            <input type="text" class="form-control" th:field="*{fecha}" id="fecha"
+                                   placeholder="DD-MM-YYYY" required="required" autocomplete="off">
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <label>Segmentación Core</label>
+                        <div class="radio-gamma-group">
+                            <div class="form-check form-check-inline me-3">
+                                <input class="form-check-input" type="radio" th:field="*{destacado}" id="destacado1" value="1"> 
+                                <label class="form-check-label" for="destacado1">Destacado</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" th:field="*{destacado}" id="destacado2" value="0"> 
+                                <label class="form-check-label" for="destacado2">Estándar</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-2">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="costo">Costo de Intercambio ($)</label> 
+                            <input type="text" class="form-control" th:field="*{costo}" id="costo"
+                                   placeholder="Ej: 59.99" required="required">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="archivoImagen">Carga de Imagen de Portada</label> 
+                            <input type="file" class="form-control-file d-block mt-1 text-muted" id="archivoImagen" disabled>
+                            <small class="text-warning" style="font-size:0.75rem;">Mapeado por defecto temporalmente.</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="hidden" name="imagen" value="no-image.png">
+                
+                <div class="divider-premium"></div>
+                
+                <div class="row align-items-center">
+                    <div class="col-md-9">
+                        <div class="form-group mb-0">
+                            <label for="detalles"><strong>Ficha Técnica / Requisitos del Sistema</strong></label>
+                            <textarea class="form-control" name="detalles" id="detalles" rows="6" 
+                                      placeholder="Especifica los componentes mínimos, plataformas compatibles o sinopsis extendida..."></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <label class="d-block mb-2" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Vista Previa</label> 
+                        <div class="preview-frame d-inline-block">
+                            <img th:src="@{/images/no-image.png}" alt="Media Default" width="140" height="190" style="object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider-premium"></div>
+                
+                <div class="d-flex justify-content-start">
+                    <button type="submit" class="btn btn-premium-submit">Guardar en Base de Datos</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer th:insert="~{footer :: pie-pagina}"></footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+    
+    <script>
+      $(function () {
+          $("#fecha").datepicker({dateFormat: 'dd-mm-yy'});
+      });
+    </script>
+</body>
+</html>

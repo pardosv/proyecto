@@ -1,0 +1,30 @@
+<nav th:fragment="menu-principal" class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(11, 14, 20, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding: 0.85rem 2rem;">
+    <div class="container-fluid" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        
+        <div style="display: flex; align-items: center;">
+            <a class="navbar-brand" th:href="@{/}" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.04em; color: #ffffff; font-size: 1.35rem; text-decoration: none; margin-right: 2rem;">
+                NEXUS<span style="color: #38bdf8; font-weight: 300; margin-left: 2px;">HUB</span>
+            </a>
+            
+            <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNexus">
+                <ul class="navbar-nav" style="font-size: 0.92rem; font-weight: 500; display: flex; flex-direction: row; list-style: none; padding-left: 0; margin-bottom: 0;">
+                    <li class="nav-item style-li" style="margin-right: 1.5rem;">
+                        <a class="nav-link text-white-50" th:href="@{/}" style="transition: color 0.2s; padding: 0;">Inicio</a>
+                    </li>
+                    <li class="nav-item style-li" style="margin-right: 1.5rem;">
+                        <a class="nav-link text-white-50" th:href="@{/tabla}" style="transition: color 0.2s; padding: 0;">Tabla Videojuegos</a>
+                    </li>
+                    <li class="nav-item style-li">
+                        <a class="nav-link text-white-50" th:href="@{/videojuegos/create}" style="transition: color 0.2s; padding: 0;">Nuevo Videojuego</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; font-size: 0.92rem; margin-left: auto;">
+            <a href="#" class="text-white-50 text-decoration-none" style="font-weight: 500; transition: color 0.2s; margin-right: 1.5rem;">Ingresar</a>
+            <a href="#" class="btn btn-sm btn-light px-3 py-2" style="border-radius: 8px; font-weight: 600; font-size: 0.85rem; background-color: #ffffff; color: #0b0e14; transition: all 0.2s;">Registrarse</a>
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>VideojuegosApp | Categorías de Videojuegos</title>
+    
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #fafafa;
+            color: #111418;
+            padding-top: 5.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .container-fluid {
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        /* Títulos Estilo Editorial Gamma */
+        .editorial-title-section {
+            padding: 2.5rem 0 1.5rem 0;
+        }
+        .inventory-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #111418;
+            letter-spacing: -0.04em;
+        }
+        
+        /* Contenedor Minimalista Tipo Tarjeta Gamma */
+        .gamma-card-table {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.01), 0 12px 40px rgba(0,0,0,0.02);
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        /* Estilización de la Tabla Sin Bordes Pesados */
+        .table {
+            margin-bottom: 0;
+        }
+        .table thead th {
+            background-color: #ffffff;
+            color: #8a92a6;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        .table tbody tr:hover {
+            background-color: rgba(241, 243, 245, 0.3) !important;
+        }
+        .table tbody td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #f1f3f5;
+            color: #111418;
+            font-size: 0.9rem;
+        }
+
+        /* Texto de Identidad */
+        .item-row-title {
+            font-weight: 600;
+            color: #111418;
+            letter-spacing: -0.02em;
+        }
+        .synopsis-text {
+            font-weight: 300;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Botones Planos Modernos */
+        .btn-gamma-action {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+        }
+        .btn-detail {
+            background-color: rgba(0, 82, 204, 0.05);
+            color: #0052cc;
+            margin-right: 8px;
+        }
+        .btn-detail:hover {
+            background-color: #0052cc;
+            color: #ffffff;
+        }
+        .btn-delete {
+            background-color: rgba(197, 34, 31, 0.05);
+            color: #c5221f;
+        }
+        .btn-delete:hover {
+            background-color: #c5221f;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(197, 34, 31, 0.15);
+        }
+        .btn-gamma-create {
+            background-color: #111418;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.55rem 1.25rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn-gamma-create:hover {
+            background-color: #27272a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .td-actions {
+            min-width: 180px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div th:insert="~{menu :: menu-principal}"></div>
+
+    <div class="container-fluid mt-3">
+        
+        <div class="editorial-title-section d-flex justify-content-between align-items-center mb-2">
+            <h1 class="inventory-title mb-0">Categorías de Videojuegos</h1>
+            <a th:href="@{/categorias/create}" class="btn-gamma-create">Nueva Categoría</a>
+        </div>
+
+        <div class="gamma-card-table">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="ps-4" style="width: 15%;">ID</th>
+                            <th style="width: 35%;">Nombre del Género</th>
+                            <th style="width: 35%;">Descripción de la Categoría</th>
+                            <th class="text-center pe-4" style="width: 15%;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cat : ${categorias ?: listadoCategorias}">
+                            <td class="ps-4 text-muted small" th:text="${cat?.id}">1</td>
+                            <td class="item-row-title" th:text="${cat?.nombre != null ? cat.nombre : cat?.nomCategoria}">Acción / Aventura</td>
+                            <td class="synopsis-text small" th:text="${cat?.descripcion}">Breve descripción del género de videojuegos...</td>
+                            <td class="text-center pe-4 td-actions">
+                                <div class="d-flex justify-content-center">
+                                    <a th:href="@{/categorias/edit/{id}(id=${cat?.id})}"
+                                       class="btn-gamma-action btn-detail">Editar</a> 
+                                    <a th:href="@{/categorias/delete(id=${cat?.id})}"
+                                       class="btn-gamma-action btn-delete">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr th:if="${#lists.isEmpty(categorias) && #lists.isEmpty(listadoCategorias)}">
+                            <td colspan="4" class="text-center text-muted py-4 small">
+                                No se encontraron categorías de videojuegos almacenadas en el sistema. Presiona "Nueva Categoría" para iniciar.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer th:insert="~{footer :: pie-pagina}"></footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+</body>
+</html>
